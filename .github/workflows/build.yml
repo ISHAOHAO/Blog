@@ -30,9 +30,12 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
-        with:
-          run_install: false # Disable auto-install
+        # Install the exact version declared in package.json from the official registry.
+        run: |
+          cd "$RUNNER_TEMP"
+          npm install --global --prefix "$RUNNER_TEMP/pnpm-cli" --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org pnpm@10.29.3
+          test "$("$RUNNER_TEMP/pnpm-cli/bin/pnpm" --version)" = "10.29.3"
+          echo "$RUNNER_TEMP/pnpm-cli/bin" >> "$GITHUB_PATH"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -56,9 +59,12 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
-        with:
-          run_install: false # Disable auto-install
+        # Install the exact version declared in package.json from the official registry.
+        run: |
+          cd "$RUNNER_TEMP"
+          npm install --global --prefix "$RUNNER_TEMP/pnpm-cli" --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org pnpm@10.29.3
+          test "$("$RUNNER_TEMP/pnpm-cli/bin/pnpm" --version)" = "10.29.3"
+          echo "$RUNNER_TEMP/pnpm-cli/bin" >> "$GITHUB_PATH"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
